@@ -1,0 +1,1482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#8a2be2">
+    <meta name="description" content="Smart Energy Management Application">
+    <title>Taqa Smart ⚡ - Smart Energy App</title>
+    <script src='https://cdn.jsdelivr.net/npm/tesseract.js@4/dist/tesseract.min.js'></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a1628 0%, #1e3a5f 50%, #2c5f8d 100%);
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            background: linear-gradient(135deg, rgba(30, 58, 138, 0.95), rgba(59, 130, 246, 0.95));
+            backdrop-filter: blur(10px);
+            padding: 1rem 5%;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(59, 130, 246, 0.4);
+        }
+
+        nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-shadow: 0 0 20px rgba(147, 197, 253, 0.8);
+            cursor: pointer;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            background: rgba(147, 197, 253, 0.3);
+            text-shadow: 0 0 10px rgba(147, 197, 253, 0.8);
+        }
+
+        /* Main Container */
+        .main-container {
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 0 5%;
+            min-height: calc(100vh - 200px);
+        }
+
+        /* Page Sections - Hidden by default */
+        .page-section {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .page-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Hero Section */
+        .hero-content {
+            text-align: center;
+            padding: 4rem 0;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(90deg, #3b82f6, #93c5fd, #60a5fa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: glow 2s ease-in-out infinite;
+        }
+
+        @keyframes glow {
+            0%, 100% { filter: drop-shadow(0 0 20px rgba(59, 130, 246, 0.6)); }
+            50% { filter: drop-shadow(0 0 40px rgba(147, 197, 253, 0.8)); }
+        }
+
+        .hero-content p {
+            font-size: 1.4rem;
+            color: #d1d5db;
+            margin-bottom: 2rem;
+            line-height: 1.8;
+        }
+
+        .cta-button {
+            background: linear-gradient(135deg, #3b82f6, #60a5fa);
+            color: white;
+            padding: 1.2rem 3rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 10px 30px rgba(59, 130, 246, 0.5);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(147, 197, 253, 0.6);
+        }
+
+        /* Section Title */
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            background: linear-gradient(90deg, #3b82f6, #93c5fd);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-align: center;
+        }
+
+        /* Feature Cards */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .feature-card {
+            background: rgba(59, 130, 246, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 2.5rem;
+            border-radius: 20px;
+            border: 2px solid rgba(59, 130, 246, 0.3);
+            transition: all 0.3s;
+            text-align: center;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(147, 197, 253, 0.4);
+            border-color: #93c5fd;
+        }
+
+        .feature-icon {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            filter: drop-shadow(0 0 10px rgba(147, 197, 253, 0.6));
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            color: #93c5fd;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card p {
+            color: #d1d5db;
+            line-height: 1.6;
+        }
+
+        /* Dashboard Stats */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .stat-card {
+            background: rgba(59, 130, 246, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            border-radius: 20px;
+            border: 2px solid rgba(59, 130, 246, 0.3);
+            transition: all 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(147, 197, 253, 0.4);
+            border-color: #93c5fd;
+        }
+
+        .stat-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #93c5fd;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: #d1d5db;
+        }
+
+        .stat-change {
+            margin-top: 0.5rem;
+            font-size: 0.9rem;
+            color: #10b981;
+        }
+
+        /* Chart */
+        .chart-container {
+            background: rgba(59, 130, 246, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            border-radius: 20px;
+            border: 2px solid rgba(59, 130, 246, 0.3);
+            margin-bottom: 3rem;
+        }
+
+        .bar-chart {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-around;
+            height: 300px;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .bar {
+            flex: 1;
+            background: linear-gradient(to top, #1e3a8a, #3b82f6, #93c5fd);
+            border-radius: 10px 10px 0 0;
+            position: relative;
+            transition: all 0.3s;
+            cursor: pointer;
+            min-width: 40px;
+        }
+
+        .bar:hover {
+            filter: brightness(1.3);
+        }
+
+        .bar-label {
+            position: absolute;
+            bottom: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.85rem;
+            color: #d1d5db;
+        }
+
+        .bar-value {
+            position: absolute;
+            top: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.9rem;
+            color: #93c5fd;
+            font-weight: bold;
+        }
+
+        /* Upload Section */
+        .upload-box {
+            background: rgba(59, 130, 246, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 3rem;
+            border-radius: 20px;
+            border: 2px solid rgba(59, 130, 246, 0.3);
+        }
+
+        .upload-area {
+            border: 3px dashed rgba(147, 197, 253, 0.5);
+            border-radius: 15px;
+            padding: 3rem;
+            margin: 2rem 0;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: rgba(59, 130, 246, 0.05);
+        }
+
+        .upload-area:hover {
+            border-color: #93c5fd;
+            background: rgba(147, 197, 253, 0.15);
+            box-shadow: 0 0 30px rgba(147, 197, 253, 0.3);
+        }
+
+        .upload-area.dragover {
+            border-color: #93c5fd;
+            background: rgba(147, 197, 253, 0.2);
+            transform: scale(1.02);
+        }
+
+        .upload-icon {
+            font-size: 5rem;
+            color: #93c5fd;
+            margin-bottom: 1rem;
+        }
+
+        .upload-button {
+            background: linear-gradient(135deg, #3b82f6, #60a5fa);
+            color: white;
+            padding: 1rem 2.5rem;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 1rem;
+        }
+
+        .upload-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(147, 197, 253, 0.5);
+        }
+
+        .file-input {
+            display: none;
+        }
+
+        .preview-container {
+            margin-top: 2rem;
+            display: none;
+            text-align: center;
+        }
+
+        .preview-image {
+            max-width: 100%;
+            max-height: 400px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(59, 130, 246, 0.5);
+        }
+
+        .file-info {
+            margin-top: 1rem;
+            color: #93c5fd;
+            font-size: 1.1rem;
+        }
+
+        /* App Download */
+        .app-section {
+            background: linear-gradient(135deg, #1e3a8a, #3b82f6);
+            padding: 4rem 3rem;
+            border-radius: 20px;
+            text-align: center;
+        }
+
+        .app-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+
+        .app-button {
+            background: rgba(147, 197, 253, 0.2);
+            backdrop-filter: blur(10px);
+            padding: 1rem 2rem;
+            border-radius: 15px;
+            text-decoration: none;
+            color: white;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            transition: all 0.3s;
+            border: 2px solid rgba(147, 197, 253, 0.4);
+        }
+
+        .app-button:hover {
+            background: rgba(147, 197, 253, 0.3);
+            transform: translateY(-5px);
+        }
+
+        /* Contact Form */
+        .contact-form {
+            background: rgba(59, 130, 246, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 3rem;
+            border-radius: 20px;
+            border: 2px solid rgba(59, 130, 246, 0.3);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 2rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #93c5fd;
+            font-weight: bold;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid rgba(59, 130, 246, 0.3);
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.05);
+            color: white;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #93c5fd;
+            box-shadow: 0 0 20px rgba(147, 197, 253, 0.3);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        .contact-info {
+            margin-top: 3rem;
+            text-align: center;
+        }
+
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin-top: 1.5rem;
+        }
+
+        .contact-link {
+            color: #93c5fd;
+            text-decoration: none;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+        }
+
+        .contact-link:hover {
+            color: #60a5fa;
+        }
+
+        /* Footer */
+        footer {
+            background: #0a0a1f;
+            text-align: center;
+            padding: 2rem 5%;
+            margin-top: 3rem;
+            color: #6b7280;
+        }
+
+        .footer-highlight {
+            background: linear-gradient(90deg, #3b82f6, #93c5fd);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: bold;
+        }
+
+        /* Notification */
+        .notification {
+            position: fixed;
+            top: 100px;
+            right: 20px;
+            background: linear-gradient(135deg, #3b82f6, #60a5fa);
+            padding: 1.5rem 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            z-index: 2000;
+            transform: translateX(400px);
+            transition: transform 0.3s;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .nav-links {
+                gap: 0.3rem;
+            }
+
+            .nav-links a {
+                padding: 0.4rem 0.6rem;
+                font-size: 0.8rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+
+        /* Loading Spinner */
+        .loading-spinner {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            border: 4px solid rgba(147, 197, 253, 0.3);
+            border-top: 4px solid #93c5fd;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .processing-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(10, 26, 40, 0.95);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 3000;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .processing-overlay.show {
+            display: flex;
+        }
+
+        .processing-text {
+            color: #93c5fd;
+            font-size: 1.3rem;
+            text-align: center;
+        }
+
+        /* Meter Reading Styles */
+        .meter-input-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .input-method {
+            background: rgba(59, 130, 246, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 2.5rem;
+            border-radius: 20px;
+            border: 2px solid rgba(59, 130, 246, 0.3);
+            transition: all 0.3s;
+        }
+
+        .input-method:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(147, 197, 253, 0.3);
+            border-color: #93c5fd;
+        }
+
+        .method-icon {
+            font-size: 4rem;
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .method-title {
+            font-size: 1.5rem;
+            color: #93c5fd;
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+
+        .meter-input-field {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid rgba(59, 130, 246, 0.3);
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.05);
+            color: white;
+            font-size: 1.5rem;
+            text-align: center;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            transition: all 0.3s;
+        }
+
+        .meter-input-field:focus {
+            outline: none;
+            border-color: #93c5fd;
+            box-shadow: 0 0 20px rgba(147, 197, 253, 0.3);
+        }
+
+        .reading-history {
+            background: rgba(59, 130, 246, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            border-radius: 20px;
+            border: 2px solid rgba(59, 130, 246, 0.3);
+            margin-bottom: 3rem;
+        }
+
+        .history-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+
+        .history-table th,
+        .history-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid rgba(59, 130, 246, 0.2);
+        }
+
+        .history-table th {
+            color: #93c5fd;
+            font-weight: bold;
+        }
+
+        .history-table tr:hover {
+            background: rgba(59, 130, 246, 0.1);
+        }
+
+        .consumption-badge {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+
+        .badge-low {
+            background: rgba(16, 185, 129, 0.3);
+            color: #10b981;
+        }
+
+        .badge-normal {
+            background: rgba(59, 130, 246, 0.3);
+            color: #93c5fd;
+        }
+
+        .badge-high {
+            background: rgba(239, 68, 68, 0.3);
+            color: #ef4444;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <div class="logo" onclick="navigateTo('home')">⚡ Taqa Smart</div>
+            <ul class="nav-links">
+                <li><a onclick="navigateTo('home')" class="nav-link active">Home</a></li>
+                <li><a onclick="navigateTo('features')" class="nav-link">Features</a></li>
+                <li><a onclick="navigateTo('meter')" class="nav-link">Meter Reading</a></li>
+                <li><a onclick="navigateTo('upload')" class="nav-link">Upload Bill</a></li>
+                <li><a onclick="navigateTo('app')" class="nav-link">App</a></li>
+                <li><a onclick="navigateTo('contact')" class="nav-link">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="main-container">
+        <!-- Home Page -->
+        <div id="home" class="page-section active">
+            <div class="hero-content">
+                <h1>Welcome to Smart Energy Future</h1>
+                <p>Monitor your consumption, save energy, and contribute to a sustainable green future 🌱</p>
+                <button class="cta-button" onclick="navigateTo('features')">Explore Features 🔋</button>
+            </div>
+
+            <h2 class="section-title">📊 Your Energy Dashboard</h2>
+            <div class="dashboard-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">⚡</div>
+                    <div class="stat-value">245</div>
+                    <div class="stat-label">kWh Today</div>
+                    <div class="stat-change">↓ 12% vs yesterday</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">📈</div>
+                    <div class="stat-value">6,842</div>
+                    <div class="stat-label">kWh This Month</div>
+                    <div class="stat-change">↓ 8% vs last month</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">💰</div>
+                    <div class="stat-value">$124</div>
+                    <div class="stat-label">Estimated Bill</div>
+                    <div class="stat-change">↓ $18 saved</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">🌱</div>
+                    <div class="stat-value">340</div>
+                    <div class="stat-label">kg CO₂ Saved</div>
+                    <div class="stat-change">↑ 15% improvement</div>
+                </div>
+            </div>
+
+            <h3 class="section-title">📉 Weekly Consumption</h3>
+            <div class="chart-container">
+                <div class="bar-chart">
+                    <div class="bar" style="height: 65%;">
+                        <span class="bar-value">320</span>
+                        <span class="bar-label">Mon</span>
+                    </div>
+                    <div class="bar" style="height: 55%;">
+                        <span class="bar-value">270</span>
+                        <span class="bar-label">Tue</span>
+                    </div>
+                    <div class="bar" style="height: 75%;">
+                        <span class="bar-value">380</span>
+                        <span class="bar-label">Wed</span>
+                    </div>
+                    <div class="bar" style="height: 60%;">
+                        <span class="bar-value">295</span>
+                        <span class="bar-label">Thu</span>
+                    </div>
+                    <div class="bar" style="height: 50%;">
+                        <span class="bar-value">245</span>
+                        <span class="bar-label">Fri</span>
+                    </div>
+                    <div class="bar" style="height: 45%;">
+                        <span class="bar-value">220</span>
+                        <span class="bar-label">Sat</span>
+                    </div>
+                    <div class="bar" style="height: 40%;">
+                        <span class="bar-value">195</span>
+                        <span class="bar-label">Sun</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Features Page -->
+        <div id="features" class="page-section">
+            <h2 class="section-title">✨ Taqa Smart Features</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🔌</div>
+                    <h3>Smart Consumption Analysis</h3>
+                    <p>Monitor your electricity consumption in real-time with accurate and detailed analytics</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3>Daily & Monthly Reports</h3>
+                    <p>Get comprehensive reports showing your consumption patterns and saving opportunities</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">📱</div>
+                    <h3>Smart Instant Notifications</h3>
+                    <p>Real-time alerts when consumption increases so you can take immediate control</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🤖</div>
+                    <h3>Advanced AI System</h3>
+                    <p>AI-powered prediction system to forecast your consumption and provide personalized tips</p>
+                </div>
+            </div>
+
+            <h2 class="section-title">💡 Energy Saving Tips</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🌡️</div>
+                    <h3>Optimize Temperature</h3>
+                    <p>Set your AC to 24°C instead of 20°C to save up to 20% on cooling costs</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">💡</div>
+                    <h3>LED Lighting</h3>
+                    <p>Replace traditional bulbs with LED lights to reduce lighting costs by 75%</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🔌</div>
+                    <h3>Unplug Devices</h3>
+                    <p>Disconnect chargers and devices when not in use to eliminate phantom power drain</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">⏰</div>
+                    <h3>Peak Hours</h3>
+                    <p>Use heavy appliances during off-peak hours (10 PM - 6 AM) for lower rates</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🌊</div>
+                    <h3>Water Heating</h3>
+                    <p>Lower water heater temperature to 50°C to save energy without sacrificing comfort</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🪟</div>
+                    <h3>Insulation</h3>
+                    <p>Seal windows and doors to prevent air leaks and reduce cooling/heating needs</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Meter Reading Page -->
+        <div id="meter" class="page-section">
+            <h2 class="section-title">⚡ Meter Reading Tracker</h2>
+            <p style="text-align: center; color: #d1d5db; margin-bottom: 3rem; font-size: 1.1rem;">
+                Track your electricity consumption by submitting your meter readings regularly
+            </p>
+
+            <div class="meter-input-section">
+                <!-- Photo Upload Method -->
+                <div class="input-method">
+                    <div class="method-icon">📸</div>
+                    <h3 class="method-title">Upload Meter Photo</h3>
+                    <p style="color: #d1d5db; text-align: center; margin-bottom: 1.5rem;">
+                        Take a photo of your meter and we'll read it automatically
+                    </p>
+                    <div class="upload-area" id="meterUploadArea" style="padding: 2rem; margin: 0;">
+                        <div style="font-size: 3rem; margin-bottom: 1rem;">📷</div>
+                        <button class="upload-button" onclick="document.getElementById('meterPhoto').click()">
+                            Take/Upload Photo
+                        </button>
+                        <input type="file" id="meterPhoto" class="file-input" accept="image/*" capture="environment">
+                    </div>
+                    <div class="preview-container" id="meterPreview" style="margin-top: 1rem;">
+                        <img id="meterImage" class="preview-image" alt="Meter photo" style="display: none;">
+                    </div>
+                </div>
+
+                <!-- Manual Entry Method -->
+                <div class="input-method">
+                    <div class="method-icon">⌨️</div>
+                    <h3 class="method-title">Enter Reading Manually</h3>
+                    <p style="color: #d1d5db; text-align: center; margin-bottom: 1.5rem;">
+                        Type your current meter reading below
+                    </p>
+                    <input type="number" 
+                           id="manualReading" 
+                           class="meter-input-field" 
+                           placeholder="00000"
+                           min="0"
+                           step="1">
+                    <p style="color: #9ca3af; font-size: 0.9rem; text-align: center; margin-bottom: 1rem;">
+                        Last reading: <span style="color: #93c5fd; font-weight: bold;">3,245 kWh</span>
+                    </p>
+                    <button class="upload-button" style="width: 100%; margin-top: 0;" onclick="submitMeterReading()">
+                        Submit Reading ⚡
+                    </button>
+                </div>
+            </div>
+
+            <!-- Reading History -->
+            <div class="reading-history">
+                <h3 style="color: #93c5fd; font-size: 1.8rem; margin-bottom: 1rem;">📊 Reading History</h3>
+                <p style="color: #d1d5db; margin-bottom: 1.5rem;">Track your consumption over time</p>
+                
+                <table class="history-table">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Reading</th>
+                            <th>Consumption</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="historyTableBody">
+                        <tr>
+                            <td>Nov 1, 2025</td>
+                            <td>3,245 kWh</td>
+                            <td>245 kWh</td>
+                            <td><span class="consumption-badge badge-normal">Normal</span></td>
+                        </tr>
+                        <tr>
+                            <td>Oct 1, 2025</td>
+                            <td>3,000 kWh</td>
+                            <td>280 kWh</td>
+                            <td><span class="consumption-badge badge-high">High</span></td>
+                        </tr>
+                        <tr>
+                            <td>Sep 1, 2025</td>
+                            <td>2,720 kWh</td>
+                            <td>220 kWh</td>
+                            <td><span class="consumption-badge badge-low">Low</span></td>
+                        </tr>
+                        <tr>
+                            <td>Aug 1, 2025</td>
+                            <td>2,500 kWh</td>
+                            <td>260 kWh</td>
+                            <td><span class="consumption-badge badge-normal">Normal</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Quick Stats -->
+            <h3 class="section-title">📈 Your Consumption Stats</h3>
+            <div class="dashboard-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">📊</div>
+                    <div class="stat-value">245</div>
+                    <div class="stat-label">kWh This Month</div>
+                    <div class="stat-change">↓ 12% vs last month</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">💰</div>
+                    <div class="stat-value">$45</div>
+                    <div class="stat-label">Estimated Cost</div>
+                    <div class="stat-change">Based on $0.18/kWh</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">📅</div>
+                    <div class="stat-value">8.2</div>
+                    <div class="stat-label">Avg. Daily kWh</div>
+                    <div class="stat-change">Last 30 days</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">🎯</div>
+                    <div class="stat-value">85%</div>
+                    <div class="stat-label">Goal Progress</div>
+                    <div class="stat-change">Target: 280 kWh/month</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Upload Bill Page -->
+        <div id="upload" class="page-section">
+            <h2 class="section-title">📸 Upload Your Electricity Bill</h2>
+            <div class="upload-box">
+                <p style="color: #d1d5db; margin-bottom: 2rem; text-align: center; font-size: 1.1rem;">
+                    Upload your electricity bill for instant analysis and personalized recommendations
+                </p>
+                
+                <div class="upload-area" id="uploadArea">
+                    <div class="upload-icon">📄</div>
+                    <p style="font-size: 1.2rem; color: #d1d5db; margin-bottom: 1rem;">
+                        Drag & Drop your bill here
+                    </p>
+                    <p style="color: #00ffff; margin: 1rem 0;">or</p>
+                    <button class="upload-button" onclick="document.getElementById('fileInput').click()">
+                        Choose File
+                    </button>
+                    <input type="file" id="fileInput" class="file-input" accept="image/*,.pdf">
+                    <p style="color: #9ca3af; font-size: 0.9rem; margin-top: 1rem;">
+                        Supported: JPG, PNG, PDF (Max 5MB)
+                    </p>
+                </div>
+
+                <div class="preview-container" id="previewContainer">
+                    <h3 style="color: #00ffff; margin-bottom: 1rem;">Preview:</h3>
+                    <img id="previewImage" class="preview-image" alt="Bill preview">
+                    <p class="file-info" id="fileInfo"></p>
+                    <button class="upload-button" onclick="submitBill()">
+                        Submit Bill for Analysis ⚡
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- App Page -->
+        <div id="app" class="page-section">
+            <div class="app-section">
+                <h2 style="font-size: 2.5rem; margin-bottom: 1.5rem; color: white;">📲 Download The App Now</h2>
+                <p style="font-size: 1.2rem; color: rgba(255,255,255,0.9); margin-bottom: 1rem;">
+                    Start your journey towards smarter energy consumption
+                </p>
+                <p style="font-size: 1rem; color: rgba(255,255,255,0.8); margin-bottom: 2rem;">
+                    Available on iOS and Android - Track your energy usage on the go!
+                </p>
+                <div class="app-buttons">
+                    <a href="#" class="app-button">
+                        <span style="font-size: 2.5rem;">📱</span>
+                        <div style="text-align: left;">
+                            <div style="font-size: 0.8rem; opacity: 0.9;">Available on</div>
+                            <div style="font-size: 1.2rem;">Google Play</div>
+                        </div>
+                    </a>
+                    <a href="#" class="app-button">
+                        <span style="font-size: 2.5rem;">🍎</span>
+                        <div style="text-align: left;">
+                            <div style="font-size: 0.8rem; opacity: 0.9;">Available on</div>
+                            <div style="font-size: 1.2rem;">App Store</div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <div style="margin-top: 3rem;">
+                <h3 class="section-title">🌟 App Features</h3>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">📊</div>
+                        <h3>Real-Time Tracking</h3>
+                        <p>Monitor your energy consumption in real-time from anywhere</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🔔</div>
+                        <h3>Push Notifications</h3>
+                        <p>Get instant alerts about unusual consumption patterns</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">📈</div>
+                        <h3>Detailed Analytics</h3>
+                        <p>View comprehensive charts and reports of your energy usage</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contact Page -->
+        <div id="contact" class="page-section">
+            <h2 class="section-title">📞 Get In Touch</h2>
+            <div class="contact-form">
+                <p style="text-align: center; color: #d1d5db; margin-bottom: 2rem; font-size: 1.1rem;">
+                    Have questions? We'd love to hear from you. Send us a message and we'll respond as soon as possible.
+                </p>
+                <form onsubmit="event.preventDefault(); handleContactSubmit();">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" placeholder="Enter your full name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input type="email" placeholder="example@email.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Your Message</label>
+                        <textarea placeholder="How can we help you?" required></textarea>
+                    </div>
+                    <button type="submit" class="upload-button" style="width: 100%;">Send Message ✉️</button>
+                </form>
+
+                <div class="contact-info">
+                    <h3 style="color: #93c5fd; margin-bottom: 1rem; font-size: 1.3rem;">Other Ways to Reach Us</h3>
+                    <div class="contact-links">
+                        <a href="mailto:info@taqasmart.com" class="contact-link">
+                            📧 info@taqasmart.com
+                        </a>
+                        <a href="tel:+201234567890" class="contact-link">
+                            📱 +20 123 456 7890
+                        </a>
+                        <a href="#" class="contact-link">
+                            🌐 Social Media
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2025 <span class="footer-highlight">Taqa Smart</span> – All Rights Reserved</p>
+        <p>Towards Smarter Energy Usage 💡</p>
+    </footer>
+
+    <!-- Notification -->
+    <div class="notification" id="notification">
+        <strong>✅ Success!</strong><br>
+        <span id="notificationText"></span>
+    </div>
+
+    <!-- Processing Overlay -->
+    <div class="processing-overlay" id="processingOverlay">
+        <div class="loading-spinner"></div>
+        <div class="processing-text" id="processingText">Analyzing image...</div>
+    </div>
+
+    <script>
+        // Navigation System
+        function navigateTo(page) {
+            // Hide all pages
+            document.querySelectorAll('.page-section').forEach(section => {
+                section.classList.remove('active');
+            });
+
+            // Show selected page
+            document.getElementById(page).classList.add('active');
+
+            // Update active nav link
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            event.target.classList.add('active');
+
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // File upload functionality
+        const uploadArea = document.getElementById('uploadArea');
+        const fileInput = document.getElementById('fileInput');
+        const previewContainer = document.getElementById('previewContainer');
+        const previewImage = document.getElementById('previewImage');
+        const fileInfo = document.getElementById('fileInfo');
+
+        ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+            uploadArea.addEventListener(eventName, preventDefaults, false);
+        });
+
+        function preventDefaults(e) {
+            e.preventDefault();
+            e.stopPropagation();
+        }
+
+        ['dragenter', 'dragover'].forEach(eventName => {
+            uploadArea.addEventListener(eventName, () => uploadArea.classList.add('dragover'), false);
+        });
+
+        ['dragleave', 'drop'].forEach(eventName => {
+            uploadArea.addEventListener(eventName, () => uploadArea.classList.remove('dragover'), false);
+        });
+
+        uploadArea.addEventListener('drop', (e) => {
+            const files = e.dataTransfer.files;
+            handleFiles(files);
+        }, false);
+
+        fileInput.addEventListener('change', function() {
+            handleFiles(this.files);
+        });
+
+        function handleFiles(files) {
+            if (files.length > 0) {
+                const file = files[0];
+                
+                if (file.size > 5 * 1024 * 1024) {
+                    showNotification('File too large! Maximum size is 5MB');
+                    return;
+                }
+                
+                if (file.type.startsWith('image/')) {
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        previewImage.src = e.target.result;
+                        previewImage.style.display = 'block';
+                        previewContainer.style.display = 'block';
+                        fileInfo.textContent = `${file.name} (${(file.size / 1024).toFixed(2)} KB)`;
+                    };
+                    reader.readAsDataURL(file);
+                } else if (file.type === 'application/pdf') {
+                    previewImage.style.display = 'none';
+                    previewContainer.style.display = 'block';
+                    fileInfo.textContent = `PDF: ${file.name} (${(file.size / 1024).toFixed(2)} KB)`;
+                }
+            }
+        }
+
+        function submitBill() {
+            showNotification('Bill uploaded successfully! Analysis in progress... 📊');
+            setTimeout(() => {
+                previewContainer.style.display = 'none';
+                fileInput.value = '';
+                showNotification('Analysis complete! Check your dashboard for insights.');
+            }, 2000);
+        }
+
+        // Contact form submit
+        function handleContactSubmit() {
+            showNotification('Thank you for contacting us! We will get back to you soon 💙');
+        }
+
+        // Meter reading functions
+        const meterPhoto = document.getElementById('meterPhoto');
+        const meterImage = document.getElementById('meterImage');
+        const meterUploadArea = document.getElementById('meterUploadArea');
+
+        meterPhoto.addEventListener('change', function() {
+            if (this.files && this.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    meterImage.src = e.target.result;
+                    meterImage.style.display = 'block';
+                    showNotification('Photo uploaded! Analyzing meter reading... 📸');
+                    
+                    // Simulate AI reading detection
+                    setTimeout(() => {
+                        const randomReading = Math.floor(Math.random() * 1000) + 3200;
+                        document.getElementById('manualReading').value = randomReading;
+                        showNotification(`Reading detected: ${randomReading} kWh ⚡`);
+                    }, 2000);
+                };
+                reader.readAsDataURL(this.files[0]);
+            }
+        });
+
+        function submitMeterReading() {
+            const reading = document.getElementById('manualReading').value;
+            
+            if (!reading || reading <= 0) {
+                showNotification('Please enter a valid meter reading!');
+                return;
+            }
+
+            const lastReading = 3245;
+            const consumption = reading - lastReading;
+            
+            if (consumption < 0) {
+                showNotification('Reading cannot be less than previous reading!');
+                return;
+            }
+
+            // Add to history table
+            const tableBody = document.getElementById('historyTableBody');
+            const today = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+            
+            let badge = 'badge-normal';
+            let status = 'Normal';
+            if (consumption < 230) {
+                badge = 'badge-low';
+                status = 'Low';
+            } else if (consumption > 270) {
+                badge = 'badge-high';
+                status = 'High';
+            }
+
+            const newRow = `
+                <tr style="animation: fadeIn 0.5s;">
+                    <td>${today}</td>
+                    <td>${Number(reading).toLocaleString()} kWh</td>
+                    <td>${consumption} kWh</td>
+                    <td><span class="consumption-badge ${badge}">${status}</span></td>
+                </tr>
+            `;
+            
+            tableBody.insertAdjacentHTML('afterbegin', newRow);
+            
+            showNotification('✅ Meter reading submitted successfully!');
+            document.getElementById('manualReading').value = '';
+            meterImage.style.display = 'none';
+            meterPhoto.value = '';
+        }
+
+        // Notification system
+        function showNotification(message) {
+            const notification = document.getElementById('notification');
+            const notificationText = document.getElementById('notificationText');
+            notificationText.textContent = message;
+            notification.classList.add('show');
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 4000);
+        }
+
+        // Bar chart animation on home page
+        window.addEventListener('load', () => {
+            const bars = document.querySelectorAll('.bar');
+            bars.forEach((bar, index) => {
+                const finalHeight = bar.style.height;
+                bar.style.height = '0%';
+                setTimeout(() => {
+                    bar.style.transition = 'height 0.8s ease';
+                    bar.style.height = finalHeight;
+                }, index * 100);
+            });
+        });
+
+        // Meter reading functions
+        function setupMeterReading() {
+            const meterPhoto = document.getElementById('meterPhoto');
+            const meterImage = document.getElementById('meterImage');
+
+            if (meterPhoto) {
+                meterPhoto.addEventListener('change', function() {
+                    if (this.files && this.files[0]) {
+                        const file = this.files[0];
+                        
+                        // Check file size (max 5MB)
+                        if (file.size > 5 * 1024 * 1024) {
+                            showNotification('⚠️ Image is too large! Please use an image under 5MB');
+                            return;
+                        }
+
+                        const reader = new FileReader();
+                        reader.onload = function(e) {
+                            meterImage.src = e.target.result;
+                            meterImage.style.display = 'block';
+                            
+                            // Start OCR processing
+                            processMeterImage(e.target.result);
+                        };
+                        reader.readAsDataURL(file);
+                    }
+                });
+            }
+        }
+
+        async function processMeterImage(imageData) {
+            const overlay = document.getElementById('processingOverlay');
+            const processingText = document.getElementById('processingText');
+            
+            overlay.classList.add('show');
+            processingText.textContent = 'Analyzing image quality...';
+
+            try {
+                // Check image quality first
+                const img = new Image();
+                img.src = imageData;
+                
+                await new Promise((resolve) => {
+                    img.onload = resolve;
+                });
+
+                // Basic quality checks
+                if (img.width < 300 || img.height < 300) {
+                    overlay.classList.remove('show');
+                    showNotification('⚠️ Image quality is too low! Please take a clearer photo with better resolution');
+                    document.getElementById('meterImage').style.display = 'none';
+                    document.getElementById('meterPhoto').value = '';
+                    return;
+                }
+
+                processingText.textContent = 'Reading meter numbers...';
+
+                // Perform OCR
+                const result = await Tesseract.recognize(
+                    imageData,
+                    'eng',
+                    {
+                        logger: m => {
+                            if (m.status === 'recognizing text') {
+                                const progress = Math.round(m.progress * 100);
+                                processingText.textContent = `Reading meter... ${progress}%`;
+                            }
+                        }
+                    }
+                );
+
+                // Extract numbers from OCR result
+                const text = result.data.text;
+                const confidence = result.data.confidence;
+
+                // Check OCR confidence
+                if (confidence < 60) {
+                    overlay.classList.remove('show');
+                    showNotification('⚠️ Image is not clear enough! Please take a better photo with good lighting and focus on the meter numbers');
+                    document.getElementById('meterImage').style.display = 'none';
+                    document.getElementById('meterPhoto').value = '';
+                    return;
+                }
+
+                // Extract numbers (look for sequences of 4-6 digits)
+                const numbers = text.match(/\d{4,6}/g);
+                
+                if (!numbers || numbers.length === 0) {
+                    overlay.classList.remove('show');
+                    showNotification('⚠️ Could not detect meter reading! Please ensure the numbers are clearly visible and try again');
+                    return;
+                }
+
+                // Get the largest number (likely the meter reading)
+                const meterReading = Math.max(...numbers.map(n => parseInt(n)));
+
+                // Validate reading makes sense
+                if (meterReading < 100 || meterReading > 999999) {
+                    overlay.classList.remove('show');
+                    showNotification('⚠️ Detected reading seems incorrect. Please enter the reading manually or take a clearer photo');
+                    return;
+                }
+
+                overlay.classList.remove('show');
+                
+                // Set the reading
+                const manualInput = document.getElementById('manualReading');
+                if (manualInput) {
+                    manualInput.value = meterReading;
+                    showNotification(`✅ Reading detected: ${meterReading.toLocaleString()} kWh (Confidence: ${Math.round(confidence)}%)`);
+                }
+
+            } catch (error) {
+                console.error('OCR Error:', error);
+                overlay.classList.remove('show');
+                showNotification('⚠️ Error processing image! Please try again or enter the reading manually');
+            }
+        }
+
+        function submitMeterReading() {
+            const reading = document.getElementById('manualReading').value;
+            
+            if (!reading || reading <= 0) {
+                showNotification('⚠️ Please enter a valid meter reading!');
+                return;
+            }
+
+            const lastReading = 3245;
+            const consumption = parseInt(reading) - lastReading;
+            
+            if (consumption < 0) {
+                showNotification('⚠️ Reading cannot be less than previous reading (3,245 kWh)!');
+                return;
+            }
+
+            if (consumption > 2000) {
+                showNotification('⚠️ Consumption seems unusually high! Please verify the reading');
+                return;
+            }
+
+            // Add to history table
+            const tableBody = document.getElementById('historyTableBody');
+            const today = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+            
+            let badge = 'badge-normal';
+            let status = 'Normal';
+            if (consumption < 230) {
+                badge = 'badge-low';
+                status = 'Low';
+            } else if (consumption > 270) {
+                badge = 'badge-high';
+                status = 'High';
+            }
+
+            const newRow = document.createElement('tr');
+            newRow.style.animation = 'fadeIn 0.5s';
+            newRow.innerHTML = `
+                <td>${today}</td>
+                <td>${Number(reading).toLocaleString()} kWh</td>
+                <td>${consumption} kWh</td>
+                <td><span class="consumption-badge ${badge}">${status}</span></td>
+            `;
+            
+            tableBody.insertBefore(newRow, tableBody.firstChild);
+            
+            showNotification('✅ Meter reading submitted successfully!');
+            document.getElementById('manualReading').value = '';
+            
+            const meterImage = document.getElementById('meterImage');
+            const meterPhoto = document.getElementById('meterPhoto');
+            if (meterImage) meterImage.style.display = 'none';
+            if (meterPhoto) meterPhoto.value = '';
+        }
+
+        // Initialize meter reading when page loads
+        document.addEventListener('DOMContentLoaded', setupMeterReading);
+    </script>
+</body>
+</html>
